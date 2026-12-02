@@ -16,7 +16,7 @@ permissions:
 jobs:
   test-build:
     name: 👷 Test & Build
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     strategy:
       matrix:
         goVer: ["1.22", "1.23", "1.24"]
