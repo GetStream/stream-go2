@@ -1,3 +1,4 @@
+// Deprecated: stream-go2 is the Feeds v2 client. For Feeds v3, use github.com/GetStream/getstream-go/v8.
 module github.com/GetStream/stream-go2/v8
 
 go 1.22
