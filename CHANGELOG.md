@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [8.9.2](https://github.com/GetStream/stream-go2/compare/v8.9.1...v8.9.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a user token ([#181](https://github.com/GetStream/stream-go2/issues/181)) ([64a08f5](https://github.com/GetStream/stream-go2/commit/64a08f5e66d388c884176a38548a4adf7132603f))
+
 ### [8.9.1](https://github.com/GetStream/stream-go2/compare/v8.9.0...v8.9.1) (2026-12-02)
 
 ## [8.9.0](https://github.com/GetStream/stream-go2/compare/v8.8.0...v8.9.0) (2025-08-25)
