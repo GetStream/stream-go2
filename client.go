@@ -735,14 +735,32 @@ func (c *Client) batchUpdateToTargets(ctx context.Context, feed Feed, reqs []Upd
 	return &out, nil
 }
 
+// A token whose user_id is empty is not a user token.
+var errEmptyUserID = errors.New("user ID is required")
+
+// CreateUserToken creates a token for the user. It returns an error when userID is empty.
 func (c *Client) CreateUserToken(userID string) (string, error) {
+	if userID == "" {
+		return "", errEmptyUserID
+	}
 	claims := jwt.MapClaims{
 		"user_id": userID,
 	}
 	return c.authenticator.jwtSignatureFromClaims(claims)
 }
 
+// CreateUserTokenWithClaims creates a token for the user with extra claims. It returns an error
+// when userID is empty.
 func (c *Client) CreateUserTokenWithClaims(userID string, claims map[string]any) (string, error) {
+	if userID == "" {
+		return "", errEmptyUserID
+	}
+	for name := range claims {
+		// The API reads claim names ignoring case, so "User_ID" is a second user id.
+		if name != "user_id" && strings.EqualFold(name, "user_id") {
+			return "", errors.New("claims must not set user_id")
+		}
+	}
 	claims["user_id"] = userID
 	jwtclaims := jwt.MapClaims{}
 	for k, v := range claims {

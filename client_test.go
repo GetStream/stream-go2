@@ -268,3 +268,17 @@ func TestUserSessionTokenWithClaims(t *testing.T) {
 	assert.Equal(t, true, token.Valid)
 	assert.Equal(t, token.Claims, jwt.MapClaims{"user_id": "user", "client": "go"})
 }
+
+func TestUserSessionTokenRequiresUserID(t *testing.T) {
+	client, _ := newClient(t)
+	_, err := client.CreateUserToken("")
+	require.Error(t, err)
+	_, err = client.CreateUserTokenWithClaims("", map[string]any{"client": "go"})
+	require.Error(t, err)
+}
+
+func TestUserSessionTokenRejectsSecondUserID(t *testing.T) {
+	client, _ := newClient(t)
+	_, err := client.CreateUserTokenWithClaims("user", map[string]any{"User_ID": "other"})
+	require.Error(t, err)
+}
